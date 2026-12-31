@@ -248,9 +248,9 @@ footer {
 
     <!-- AUTOMATIC BACKGROUND AUDIO -->
 
-    <audio id="warningAudio" autoplay loop preload="auto">
-        <source src="./trolll.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="warningAudio" loop preload="auto">
+    <source src="./trolll.mp3" type="audio/mpeg">
+</audio>
 
     <!-- SAFETY TIPS -->
 
@@ -373,46 +373,25 @@ const audio = document.getElementById("warningAudio");
 
 audio.volume = 1;
 
-function startAudio() {
+function playWarningMusic() {
 
     audio.play().then(function() {
-
-        console.log("Warning audio started successfully.");
-
+        console.log("Music is playing!");
     }).catch(function(error) {
-
-        console.log(
-            "Browser blocked autoplay. Sound may require user interaction.",
-            error
-        );
-
+        console.log("Audio playback failed:", error);
     });
 
 }
 
-/* Try playing audio when page loads */
-
+// Try autoplay when the website opens
 window.addEventListener("load", function() {
-
-    startAudio();
-
+    playWarningMusic();
 });
 
-/* Retry audio on the visitor's first interaction */
-
-function enableAudio() {
-
-    if (audio.paused) {
-        startAudio();
-    }
-
-    document.removeEventListener("click", enableAudio);
-    document.removeEventListener("touchstart", enableAudio);
-
-}
-
-document.addEventListener("click", enableAudio);
-document.addEventListener("touchstart", enableAudio);
+// Start music when visitor first interacts
+document.addEventListener("click", playWarningMusic, { once: true });
+document.addEventListener("touchstart", playWarningMusic, { once: true });
+document.addEventListener("keydown", playWarningMusic, { once: true });
 
 
 /* ==================================
