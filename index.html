@@ -188,6 +188,7 @@ footer {
 }
 
 </style>
+
 </head>
 
 <body>
@@ -206,6 +207,7 @@ footer {
 
 </header>
 
+
 <main>
 
     <div class="alert-label">
@@ -222,10 +224,12 @@ footer {
         NEW YEAR ONLINE SCAM ALERT
     </div>
 
+
     <!-- IMAGE -->
 
     <div class="image-container" id="imageContainer">
     </div>
+
 
     <!-- DANGER MESSAGE -->
 
@@ -246,11 +250,14 @@ footer {
 
     </div>
 
-    <!-- AUTOMATIC BACKGROUND AUDIO -->
 
-    <audio id="warningAudio" loop preload="auto">
-    <source src="./trolll.mp3" type="audio/mpeg">
-</audio>
+    <!-- BACKGROUND AUDIO -->
+
+    <audio id="warningAudio" autoplay loop preload="auto">
+        <source src="./trolll.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
 
     <!-- SAFETY TIPS -->
 
@@ -280,6 +287,7 @@ footer {
 
     </section>
 
+
     <!-- MALAYALAM WARNING -->
 
     <section>
@@ -307,6 +315,7 @@ footer {
 
     </section>
 
+
     <!-- FINAL MESSAGE -->
 
     <div class="final-warning">
@@ -322,6 +331,7 @@ footer {
 
 </main>
 
+
 <!-- FOOTER -->
 
 <footer>
@@ -333,6 +343,7 @@ footer {
     </p>
 
 </footer>
+
 
 <script>
 
@@ -360,7 +371,7 @@ warningImage.onload = function() {
 warningImage.onerror = function() {
 
     imageContainer.innerHTML =
-    "<p style='color:#ffca55;padding:20px;'>Image not found. Please check aware.jpg filename and location.</p>";
+    "<p style='color:#ffca55;padding:20px;'>Image not found. Check aware.jpg filename.</p>";
 
 };
 
@@ -373,65 +384,54 @@ const audio = document.getElementById("warningAudio");
 
 audio.volume = 1;
 
-function playWarningMusic() {
+function startAudio() {
 
     audio.play().then(function() {
-        console.log("Music is playing!");
+
+        console.log("Troll music started!");
+
     }).catch(function(error) {
-        console.log("Audio playback failed:", error);
+
+        console.log("Audio playback blocked or file unavailable:", error);
+
     });
 
 }
 
-// Try autoplay when the website opens
+/* Try autoplay on page load */
+
 window.addEventListener("load", function() {
-    playWarningMusic();
+
+    startAudio();
+
 });
 
-// Start music when visitor first interacts
-document.addEventListener("click", playWarningMusic, { once: true });
-document.addEventListener("touchstart", playWarningMusic, { once: true });
-document.addEventListener("keydown", playWarningMusic, { once: true });
+/* Retry after first visitor interaction */
 
+function enableAudio() {
 
-/* ==================================
-   SHARE WEBSITE
-================================== */
-
-function shareWebsite() {
-
-    if (navigator.share) {
-
-        navigator.share({
-
-            title: "New Year Scam Alert 2027",
-
-            text: "Beware of fake government gift links. Stay safe online!",
-
-            url: window.location.href
-
-        }).catch(function(error) {
-
-            console.log(error);
-
-        });
-
-    } else if (navigator.clipboard) {
-
-        navigator.clipboard.writeText(window.location.href)
-        .then(function() {
-
-            alert("Website link copied!");
-
-        });
-
-    } else {
-
-        alert("Please copy the website address from your browser.");
-
+    if (audio.paused) {
+        startAudio();
     }
 
 }
+
+document.addEventListener("click", enableAudio, { once: true });
+
+document.addEventListener("touchstart", enableAudio, { once: true });
+
+document.addEventListener("keydown", enableAudio, { once: true });
+
+
+/* ==================================
+   CHECK AUDIO FILE
+================================== */
+
+audio.addEventListener("error", function() {
+
+    console.error("Could not load trolll.mp3. Check filename and file location.");
+
+});
 
 </script>
 
