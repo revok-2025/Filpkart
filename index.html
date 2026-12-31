@@ -23,6 +23,8 @@ body {
     text-align: center;
 }
 
+/* HEADER */
+
 header {
     background: #101f32;
     padding: 20px;
@@ -41,6 +43,8 @@ header {
     color: #ffca55;
     font-weight: bold;
 }
+
+/* MAIN */
 
 main {
     width: 92%;
@@ -106,6 +110,33 @@ p {
     line-height: 1.7;
 }
 
+/* TROLL MUSIC BUTTON */
+
+.music-btn {
+    width: 100%;
+    padding: 18px;
+    margin: 20px 0;
+    background: linear-gradient(135deg, #ffca55, #ff8c00);
+    color: #071321;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 180, 0, 0.3);
+    animation: pulse 1.5s infinite;
+}
+
+.music-btn:active {
+    transform: scale(0.96);
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 5px 25px rgba(255, 180, 0, 0.8);
+    }
+}
+
 /* SECTIONS */
 
 section {
@@ -157,7 +188,7 @@ footer {
     color: #b9c5d4;
 }
 
-/* ANIMATION */
+/* ANIMATIONS */
 
 @keyframes blink {
     50% {
@@ -185,6 +216,11 @@ footer {
         padding: 16px 12px;
     }
 
+    .music-btn {
+        font-size: 15px;
+        padding: 16px;
+    }
+
 }
 
 </style>
@@ -209,6 +245,8 @@ footer {
 
 
 <main>
+
+    <!-- ALERT -->
 
     <div class="alert-label">
         ⚠ IMPORTANT PUBLIC WARNING
@@ -251,9 +289,15 @@ footer {
     </div>
 
 
-    <!-- BACKGROUND AUDIO -->
+    <!-- TROLL MUSIC BUTTON -->
 
-    <audio id="warningAudio" autoplay loop preload="auto">
+    <button id="musicButton" class="music-btn" type="button">
+        🎁 CLAIM YOUR FREE GIFT
+    </button>
+
+    <!-- AUDIO FILE -->
+
+    <audio id="warningAudio" loop preload="auto">
         <source src="./trolll.mp3" type="audio/mpeg">
         Your browser does not support audio.
     </audio>
@@ -377,79 +421,64 @@ warningImage.onerror = function() {
 
 
 /* ==================================
-   BACKGROUND AUDIO PLAYBACK
+   TROLL MUSIC BUTTON
 ================================== */
 
 const audio = document.getElementById("warningAudio");
 
+const musicButton = document.getElementById("musicButton");
+
 audio.volume = 1;
 
-let musicStarted = false;
+/* Play or pause music when button is clicked */
 
-function startMusic() {
-
-    if (musicStarted) return;
-
-    audio.play().then(function() {
-
-        musicStarted = true;
-
-        console.log("Music started successfully!");
-
-    }).catch(function(error) {
-
-        console.log("Waiting for visitor interaction:", error);
-
-    });
-
-}
-
-/* Try autoplay when website loads */
-
-window.addEventListener("load", function() {
-
-    startMusic();
-
-});
-
-/* Start music on first visitor interaction */
-
-function enableMusic() {
+musicButton.addEventListener("click", async function() {
 
     if (audio.paused) {
 
-        audio.play().then(function() {
+        try {
 
-            musicStarted = true;
+            await audio.play();
 
-            console.log("Music started after interaction!");
+            musicButton.innerHTML = "🔊 MUSIC IS PLAYING!";
 
-        }).catch(function(error) {
+        } catch (error) {
 
-            console.log("Audio playback error:", error);
+            console.error("Audio playback failed:", error);
 
-        });
+            musicButton.innerHTML = "⚠️ TAP TO TRY AGAIN";
+
+        }
+
+    } else {
+
+        audio.pause();
+
+        musicButton.innerHTML = "🎁 CLAIM YOUR FREE GIFT";
 
     }
 
-    document.removeEventListener("click", enableMusic);
-    document.removeEventListener("touchstart", enableMusic);
-    document.removeEventListener("keydown", enableMusic);
+});
 
-}
+/* Update button if audio ends or is paused elsewhere */
 
-document.addEventListener("click", enableMusic);
+audio.addEventListener("pause", function() {
 
-document.addEventListener("touchstart", enableMusic);
+    musicButton.innerHTML = "🎁 CLAIM YOUR FREE GIFT";
 
-document.addEventListener("keydown", enableMusic);
+});
 
+audio.addEventListener("play", function() {
 
-/* AUDIO ERROR CHECK */
+    musicButton.innerHTML = "🔊 MUSIC IS PLAYING!";
+
+});
+
+/* Check audio file error */
 
 audio.addEventListener("error", function() {
 
-    console.error("Cannot load trolll.mp3. Check the file path.");
+    console.error("Cannot load trolll.mp3. Check filename and location.");
 
 });
 
