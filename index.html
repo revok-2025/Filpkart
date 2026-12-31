@@ -9,7 +9,6 @@
 <title>New Year 2027 - Scam Awareness</title>
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -21,238 +20,287 @@ body {
     background: #071321;
     color: white;
     text-align: center;
+    padding: 20px 0;
 }
 
-/* HEADER */
-
-header {
-    background: #101f32;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    color: #64e5a5;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.year {
-    color: #ffca55;
-    font-weight: bold;
-}
-
-/* MAIN */
-
-main {
+.container {
     width: 92%;
     max-width: 650px;
     margin: auto;
-    padding: 35px 0;
 }
 
-.alert-label {
-    display: inline-block;
-    background: #d92835;
-    padding: 12px 18px;
-    border-radius: 5px;
-    font-weight: bold;
-    animation: blink 1.2s infinite;
-}
-
-h1 {
-    font-size: clamp(42px, 10vw, 75px);
-    line-height: 1.05;
-    margin: 30px 0 15px;
-    font-weight: 900;
-}
-
-.subtitle {
-    color: #ffca55;
-    font-size: 20px;
-    font-weight: bold;
+header {
+    padding: 20px 10px;
+    border-bottom: 1px solid #263b50;
     margin-bottom: 25px;
 }
 
-/* IMAGE */
-
-.image-container {
-    width: 100%;
-    margin: 15px 0 25px;
+header h2 {
+    font-size: 18px;
+    color: #62d5ff;
+    letter-spacing: 2px;
 }
 
-.warning-image {
+header h3 {
+    font-size: 35px;
+    margin-top: 8px;
+    color: #ffffff;
+}
+
+.alert {
+    display: inline-block;
+    background: #e53935;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.5; }
+}
+
+h1.main-title {
+    font-size: 42px;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #ff5252;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.awareness-image {
     width: 100%;
-    height: auto;
+    border-radius: 12px;
     display: block;
-    border-radius: 15px;
-    object-fit: contain;
+    margin: 0 auto;
 }
 
-/* DANGER BOX */
+/* New Year gift button */
+.music-btn {
+    display: block;
+    width: 100%;
+    margin: 18px auto 25px;
+    padding: 17px;
+    border: 2px solid #ffd45c;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb300, #ff5722);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255, 179, 0, 0.3);
+    animation: buttonPulse 1.5s infinite;
+}
 
+@keyframes buttonPulse {
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 25px rgba(255, 179, 0, 0.7);
+    }
+}
+
+/* Warning section */
 .danger-box {
-    background: #a91f2b;
-    border: 2px solid #ff5864;
-    padding: 25px;
+    background: #35151b;
+    border: 1px solid #ff4242;
+    padding: 22px;
     border-radius: 12px;
     margin: 20px 0;
 }
 
 .danger-box h2 {
-    color: white;
-    margin-bottom: 15px;
+    color: #ff5252;
+    margin-bottom: 12px;
+    font-size: 22px;
 }
 
-p {
-    line-height: 1.7;
+.danger-box p {
+    line-height: 1.6;
+    color: #eeeeee;
 }
 
-/* TROLL MUSIC BUTTON */
-
-.music-btn {
-    width: 100%;
-    padding: 18px;
-    margin: 20px 0;
-    background: linear-gradient(135deg, #ffca55, #ff8c00);
-    color: #071321;
-    border: 2px solid white;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(255, 180, 0, 0.3);
-    animation: pulse 1.5s infinite;
+.danger-box h3 {
+    color: #ffcc33;
+    margin-top: 15px;
 }
 
-.music-btn:active {
-    transform: scale(0.96);
-}
-
-@keyframes pulse {
-    50% {
-        box-shadow: 0 5px 25px rgba(255, 180, 0, 0.8);
-    }
-}
-
-/* SECTIONS */
-
-section {
-    background: #12243a;
-    border-radius: 12px;
-    padding: 22px;
-    margin-top: 30px;
+/* Safety tips */
+.tips {
     text-align: left;
-}
-
-section h2 {
-    color: #ffca55;
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-.tip {
-    padding: 13px 0;
-    border-bottom: 1px solid #34445a;
-    line-height: 1.5;
-}
-
-/* FINAL WARNING */
-
-.final-warning {
-    margin: 35px 0;
-    padding: 25px;
-    background: #d62b36;
+    background: #10243b;
+    padding: 22px;
     border-radius: 12px;
+    margin: 25px 0;
 }
 
-.final-warning h2 {
-    color: white;
+.tips h2 {
+    color: #62d5ff;
     margin-bottom: 15px;
 }
 
-.final-warning p {
-    line-height: 2;
-    font-weight: bold;
+.tips p {
+    line-height: 1.8;
+    margin-bottom: 8px;
 }
 
-/* FOOTER */
+/* Malayalam section */
+.malayalam {
+    background: #10243b;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 25px 0;
+    line-height: 1.9;
+}
+
+.malayalam h2 {
+    color: #ffcc33;
+    margin-bottom: 12px;
+}
+
+/* Final warning */
+.final-box {
+    background: #a51d26;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.final-box h2 {
+    margin-bottom: 12px;
+}
+
+.final-box p {
+    line-height: 1.6;
+}
 
 footer {
-    background: #101f32;
-    padding: 25px 10px;
+    color: #8b9aaa;
     font-size: 12px;
-    line-height: 2;
-    color: #b9c5d4;
+    padding: 20px 0;
+    line-height: 1.8;
 }
 
-/* ANIMATIONS */
+/* New Year popup */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
 
-@keyframes blink {
-    50% {
-        opacity: 0.5;
+.popup-box {
+    background: linear-gradient(145deg, #10243b, #071321);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid #ffb300;
+    box-shadow: 0 0 35px rgba(255, 179, 0, 0.3);
+    animation: popupShow 0.4s ease;
+}
+
+.popup-emoji {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.popup-box h1 {
+    color: #ffcc33;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.popup-box h2 {
+    font-size: 32px;
+    color: #ff7043;
+}
+
+.popup-box p {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.popup-box button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #ffb300;
+    color: #071321;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes popupShow {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
     }
 }
 
-/* MOBILE */
-
-@media(max-width:480px) {
-
-    h1 {
-        font-size: 45px;
+/* Mobile layout */
+@media (max-width: 480px) {
+    h1.main-title {
+        font-size: 34px;
     }
 
-    section {
-        padding: 17px;
+    header h2 {
+        font-size: 15px;
     }
 
-    .danger-box {
-        padding: 18px;
-    }
-
-    header {
-        padding: 16px 12px;
+    header h3 {
+        font-size: 30px;
     }
 
     .music-btn {
         font-size: 15px;
-        padding: 16px;
+        padding: 16px 10px;
     }
 
+    .popup-box h1 {
+        font-size: 25px;
+    }
+
+    .popup-box h2 {
+        font-size: 28px;
+    }
 }
-
 </style>
-
 </head>
 
 <body>
 
-<!-- HEADER -->
+<div class="container">
 
-<header>
+    <header>
+        <h2>🛡 CYBER SAFETY AWARENESS</h2>
+        <h3>2027</h3>
+    </header>
 
-    <div class="logo">
-        🛡 CYBER SAFETY AWARENESS
-    </div>
-
-    <div class="year">
-        2027
-    </div>
-
-</header>
-
-
-<main>
-
-    <!-- ALERT -->
-
-    <div class="alert-label">
+    <div class="alert">
         ⚠ IMPORTANT PUBLIC WARNING
     </div>
 
-    <h1>
+    <h1 class="main-title">
         NOKKI<br>
         IRUNNO IPPO<br>
         KITTUM.
@@ -262,17 +310,25 @@ footer {
         NEW YEAR ONLINE SCAM ALERT
     </div>
 
+    <!-- Awareness image -->
+    <img
+        src="./aware.jpg"
+        alt="New Year scam awareness"
+        class="awareness-image"
+    >
 
-    <!-- IMAGE -->
+    <!-- Button directly below image -->
+    <button id="musicButton" class="music-btn" type="button">
+        🎁 CLAIM YOUR NEW YEAR GIFT
+    </button>
 
-    <div class="image-container" id="imageContainer">
-    </div>
-
-
-    <!-- DANGER MESSAGE -->
+    <!-- Audio -->
+    <audio id="warningAudio" loop preload="auto">
+        <source src="./trolll.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
 
     <div class="danger-box">
-
         <h2>🚨 FAKE LINKS. REAL DANGER.</h2>
 
         <p>
@@ -280,247 +336,120 @@ footer {
             steal your bank money, or infect your device with malware.
         </p>
 
-        <br>
-
-        <p>
-            DON'T TRUST UNKNOWN LINKS!
-        </p>
-
+        <h3>DON'T TRUST UNKNOWN LINKS!</h3>
     </div>
 
+    <div class="tips">
+        <h2>🛡 STAY SAFE ONLINE</h2>
 
-    <!-- TROLL MUSIC BUTTON -->
+        <p>❌ Never click unknown links.</p>
+        <p>❌ Never share your OTP.</p>
+        <p>❌ Never share bank details or passwords.</p>
+        <p>✅ Verify official offers before trusting them.</p>
+        <p>✅ Don't forward suspicious messages.</p>
+    </div>
 
-    <button id="musicButton" class="music-btn" type="button">
-        🎁 CLAIM YOUR FREE GIFT
-    </button>
-
-    <!-- AUDIO FILE -->
-
-    <audio id="warningAudio" loop preload="auto">
-        <source src="./trolll.mp3" type="audio/mpeg">
-        Your browser does not support audio.
-    </audio>
-
-
-    <!-- SAFETY TIPS -->
-
-    <section>
-
-        <h2>HOW TO PROTECT YOURSELF</h2>
-
-        <div class="tip">
-            ✅ Never click unknown links.
-        </div>
-
-        <div class="tip">
-            ✅ Never share your OTP.
-        </div>
-
-        <div class="tip">
-            ✅ Never share bank details or passwords.
-        </div>
-
-        <div class="tip">
-            ✅ Verify offers through official government websites.
-        </div>
-
-        <div class="tip">
-            ✅ Do not forward suspicious messages.
-        </div>
-
-    </section>
-
-
-    <!-- MALAYALAM WARNING -->
-
-    <section>
-
+    <div class="malayalam">
         <h2>📢 മലയാളത്തിൽ ഒരു മുന്നറിയിപ്പ്</h2>
 
         <p>
-            പുതുവത്സരത്തോടനുബന്ധിച്ച് സർക്കാർ സൗജന്യമായി
-            പണം നൽകുന്നു എന്ന തരത്തിലുള്ള വ്യാജ ലിങ്കുകൾ
-            പ്രചരിക്കുന്നുണ്ട്.
-            <br><br>
-
-            ഇത്തരം ലിങ്കുകളിൽ ക്ലിക്ക് ചെയ്യരുത്.
-            <br><br>
-
-            നിങ്ങളുടെ OTP, ബാങ്ക് വിവരങ്ങൾ, വ്യക്തിഗത വിവരങ്ങൾ
-            എന്നിവ ആരുമായും പങ്കുവെക്കരുത്.
-            <br><br>
-
-            അപരിചിതമായ ലിങ്കുകൾ തുറക്കുന്നതിന് മുമ്പ് ശ്രദ്ധിക്കുക.
-            <br><br>
-
-            ജാഗ്രത പാലിക്കുക, സുരക്ഷിതരായിരിക്കുക!
+            പുതുവത്സരത്തോടനുബന്ധിച്ച് സർക്കാർ സൗജന്യമായി പണം
+            നൽകുന്നു എന്ന തരത്തിലുള്ള വ്യാജ ലിങ്കുകൾ പ്രചരിക്കുന്നുണ്ട്.
         </p>
 
-    </section>
+        <p>
+            ഇത്തരം ലിങ്കുകളിൽ ക്ലിക്ക് ചെയ്യരുത്.
+            നിങ്ങളുടെ OTP, ബാങ്ക് വിവരങ്ങൾ, വ്യക്തിഗത വിവരങ്ങൾ
+            എന്നിവ ആരുമായും പങ്കുവെക്കരുത്.
+        </p>
 
+        <p>
+            അപരിചിതമായ ലിങ്കുകൾ തുറക്കുന്നതിന് മുമ്പ് ശ്രദ്ധിക്കുക.
+            ജാഗ്രത പാലിക്കുക, സുരക്ഷിതരായിരിക്കുക!
+        </p>
+    </div>
 
-    <!-- FINAL MESSAGE -->
-
-    <div class="final-warning">
-
+    <div class="final-box">
         <h2>YOUR SAFETY IS IN YOUR HANDS!</h2>
 
         <p>
-            THIS LINK IS ONLY CREATED.<br>
-            FOR AWARENESS, NO ONE IS HARMED.
+            THIS LINK IS ONLY CREATED FOR AWARENESS.
+            NO ONE IS HARMED.
         </p>
+    </div>
+
+    <footer>
+        NEW YEAR 2027 | CYBER SAFETY AWARENESS<br>
+        Independent public awareness campaign.
+    </footer>
+
+</div>
+
+<!-- Happy New Year popup -->
+<div id="newYearPopup" class="popup-overlay">
+
+    <div class="popup-box">
+
+        <div class="popup-emoji">
+            🎉🥳🎊
+        </div>
+
+        <h1>HAPPY NEW YEAR!</h1>
+
+        <h2>WELCOME 2027</h2>
+
+        <p>
+            Wishing you happiness, success and prosperity!
+        </p>
+
+        <button onclick="closePopup()">
+            CONTINUE
+        </button>
 
     </div>
 
-</main>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <p>NEW YEAR 2027 | CYBER SAFETY AWARENESS</p>
-
-    <p>
-        Independent public awareness campaign.
-    </p>
-
-</footer>
-
+</div>
 
 <script>
 
-/* ==================================
-   LOAD IMAGE
-================================== */
-
-const imageContainer =
-document.getElementById("imageContainer");
-
-const warningImage = new Image();
-
-warningImage.src = "./aware.jpg";
-
-warningImage.alt = "Cyber security awareness warning";
-
-warningImage.className = "warning-image";
-
-warningImage.onload = function() {
-
-    imageContainer.appendChild(warningImage);
-
-};
-
-warningImage.onerror = function() {
-
-    imageContainer.innerHTML =
-    "<p style='color:#ffca55;padding:20px;'>Image not found. Check aware.jpg filename.</p>";
-
-};
-
-
-/* ==================================
-   TROLL MUSIC BUTTON
-================================== */
-
 const audio = document.getElementById("warningAudio");
-
 const musicButton = document.getElementById("musicButton");
+const popup = document.getElementById("newYearPopup");
 
 audio.volume = 1;
 
-/* Play or pause music when button is clicked */
+musicButton.addEventListener("click", async function () {
 
-musicButton.addEventListener("click", async function() {
+    // Function 1: Start music
+    try {
+        await audio.play();
 
-    if (audio.paused) {
+        musicButton.innerHTML = "🔊 MUSIC IS PLAYING!";
 
-        try {
+    } catch (error) {
 
-            await audio.play();
+        console.error("Audio playback failed:", error);
 
-            musicButton.innerHTML = "🔊 MUSIC IS PLAYING!";
-
-        } catch (error) {
-
-            console.error("Audio playback failed:", error);
-
-            musicButton.innerHTML = "⚠️ TAP TO TRY AGAIN";
-
-        }
-
-    } else {
-
-        audio.pause();
-
-        musicButton.innerHTML = "🎁 CLAIM YOUR FREE GIFT";
+        musicButton.innerHTML = "⚠️ AUDIO COULD NOT PLAY";
 
     }
 
-});
-
-/* Update button if audio ends or is paused elsewhere */
-
-audio.addEventListener("pause", function() {
-
-    musicButton.innerHTML = "🎁 CLAIM YOUR FREE GIFT";
+    // Function 2: Show New Year popup
+    popup.style.display = "flex";
 
 });
 
-audio.addEventListener("play", function() {
-
-    musicButton.innerHTML = "🔊 MUSIC IS PLAYING!";
-
-});
-
-/* Check audio file error */
-
-audio.addEventListener("error", function() {
-
-    console.error("Cannot load trolll.mp3. Check filename and location.");
-
-});
-
-
-/* ==================================
-   SHARE WEBSITE
-================================== */
-
-function shareWebsite() {
-
-    if (navigator.share) {
-
-        navigator.share({
-
-            title: "New Year Scam Alert 2027",
-
-            text: "Beware of fake government gift links. Stay safe online!",
-
-            url: window.location.href
-
-        }).catch(function(error) {
-
-            console.log(error);
-
-        });
-
-    } else if (navigator.clipboard) {
-
-        navigator.clipboard.writeText(window.location.href)
-        .then(function() {
-
-            alert("Website link copied!");
-
-        });
-
-    } else {
-
-        alert("Please copy the website address from your browser.");
-
-    }
-
+function closePopup() {
+    popup.style.display = "none";
 }
+
+audio.addEventListener("play", function () {
+    musicButton.innerHTML = "🔊 MUSIC IS PLAYING!";
+});
+
+audio.addEventListener("error", function () {
+    console.error("Cannot load trolll.mp3. Check filename and location.");
+});
 
 </script>
 
